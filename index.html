@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>கோலம்</title>
+<meta name="description" content="சிக்கு கோலம் வரையுங்கள். Draw Tamil sikku kolams: tap between the dots, add colour, watch the line being drawn, and share it.">
+<meta name="theme-color" content="#4a2c20">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="canonical" href="https://kolam.inaivuit.com/">
+<meta property="og:title" content="கோலம் · Kolam maker">
+<meta property="og:description" content="சிக்கு கோலம் வரைந்து, வண்ணமிட்டு, பகிருங்கள். Draw, colour and share Tamil kolams.">
+<meta property="og:image" content="https://kolam.inaivuit.com/icon-512.png">
+<meta property="og:url" content="https://kolam.inaivuit.com/">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section class="floor">
+    <h1>கோலம்</h1>
+    <svg id="kolam" tabindex="0" role="application" aria-label="கோலம் வரையும் இடம். Kolam drawing area. Arrow keys move, Enter changes." aria-describedby="hint"></svg>
+    <p id="count" aria-live="polite"></p>
+    <p id="hint"></p>
+  </section>
+
+  <form id="controls">
+    <fieldset class="row tools">
+      <legend class="hidden">கருவி Tool</legend>
+      <label><input type="radio" name="tool" value="weave" checked><span>இழை<small>Weave</small></span></label>
+      <label><input type="radio" name="tool" value="colour"><span>வண்ணம்<small>Colour</small></span></label>
+      <label><input type="radio" name="tool" value="draw"><span>கைவரை<small>Freehand</small></span></label>
+    </fieldset>
+
+    <fieldset id="palette" hidden><legend class="hidden">வண்ணம் Colour</legend></fieldset>
+
+    <div class="row actions">
+      <button type="button" id="new" class="main">புதிய கோலம்<small>New</small></button>
+      <button type="button" id="play">வரைந்து காட்டு<small>Watch it drawn</small></button>
+      <button type="button" id="undo" disabled>முந்தையது<small>Undo</small></button>
+      <button type="button" id="share">பகிர்<small>Share</small></button>
+    </div>
+
+    <h2>புள்ளிகள் <small>Dots</small></h2>
+    <fieldset class="row">
+      <legend class="hidden">புள்ளி வடிவம் Dot pattern</legend>
+      <label><input type="radio" name="shape" value="diamond"><span>வைரம்<small>Diamond</small></span></label>
+      <label><input type="radio" name="shape" value="square"><span>சதுரம்<small>Square</small></span></label>
+      <label><input type="radio" name="shape" value="hexagon"><span>இடைப்புள்ளி<small>Staggered</small></span></label>
+    </fieldset>
+    <div class="stepper">
+      <button type="button" id="smaller" aria-label="சிறியது Smaller">−</button>
+      <output id="size"></output>
+      <button type="button" id="bigger" aria-label="பெரியது Bigger">+</button>
+    </div>
+
+    <h2>சமச்சீர் <small>Symmetry</small></h2>
+    <fieldset class="row">
+      <legend class="hidden">சமச்சீர் Symmetry</legend>
+      <label><input type="radio" name="sym" value="spin"><span>சுழல்<small>Turning</small></span></label>
+      <label><input type="radio" name="sym" value="full"><span>முழுமை<small>Full</small></span></label>
+      <label><input type="radio" name="sym" value="mirror"><span>இருபுறம்<small>Two sides</small></span></label>
+      <label><input type="radio" name="sym" value="none"><span>இல்லை<small>None</small></span></label>
+    </fieldset>
+
+    <h2>தரை <small>Floor</small></h2>
+    <fieldset class="row" id="floors"><legend class="hidden">தரை Floor</legend></fieldset>
+
+    <div class="checks">
+      <label><input type="checkbox" name="line">இழையைக் காட்டு <small>Show the woven line</small></label>
+      <label><input type="checkbox" name="dots">புள்ளிகளைக் காட்டு <small>Show dots</small></label>
+      <button type="button" id="clear" class="plain">வண்ணம், கைவரைவை அழி <small>Clear colours and freehand</small></button>
+    </div>
+  </form>
+</main>
+
+<dialog id="sheet" aria-labelledby="sheet-title">
+  <h2 id="sheet-title">பகிர் <small>Share</small></h2>
+  <label class="text">உங்கள் வரி <small>Your line of text</small><input id="words" maxlength="40" autocomplete="off" placeholder="இனிய பொங்கல் நல்வாழ்த்துகள்"></label>
+  <img id="picture" alt="உங்கள் கோலம். Your kolam as a picture">
+  <p id="sheet-note" role="status"></p>
+  <div class="row">
+    <button type="button" id="send" class="main">படத்தைப் பகிர்<small>Share picture</small></button>
+    <a id="save" class="button" download="kolam.png">சேமி<small>Save</small></a>
+    <button type="button" id="link">இணைப்பு<small>Copy link</small></button>
+    <button type="button" id="close">மூடு<small>Close</small></button>
+  </div>
+</dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
