@@ -246,7 +246,9 @@ $('clear').onclick = () => change(() => { k.fills = {}; k.strokes = []; });
 
 // ---------- sharing ----------
 let blob = null, pictureUrl = '';
-function paintPicture() {
+const FONT = getComputedStyle(document.body).fontFamily;
+async function paintPicture() {
+  await document.fonts.load(`700 40px ${FONT}`, 'அ a').catch(() => {});
   const W = 1080, H = 1350, c = document.createElement('canvas'), words = ui.words.trim();
   c.width = W; c.height = H;
   const g = c.getContext('2d');
@@ -266,11 +268,11 @@ function paintPicture() {
   g.fillStyle = CHALK;
   if (words) {
     let px = 60;
-    do g.font = `700 ${px}px system-ui, "Noto Sans Tamil", "Tamil Sangam MN", sans-serif`; while (g.measureText(words).width > W - 100 && (px -= 3) > 24);
+    do g.font = `700 ${px}px ${FONT}`; while (g.measureText(words).width > W - 100 && (px -= 3) > 24);
     g.fillText(words, W / 2, 1180);
   }
   g.globalAlpha = 0.8;
-  g.font = '400 30px system-ui, "Noto Sans Tamil", "Tamil Sangam MN", sans-serif';
+  g.font = `400 30px ${FONT}`;
   g.fillText('கோலம் · inaivuit.com', W / 2, 1290);
   return new Promise((done) => { c.toBlob(done, 'image/png'); });
 }

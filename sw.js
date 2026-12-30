@@ -1,6 +1,7 @@
 // Network first so updates show up straight away; cache only as the offline fallback.
-const CACHE = 'kolam-v1';
-const FILES = ['./', 'style.css', 'app.js', 'kolam.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png'];
+const CACHE = 'kolam-v2';
+const FILES = ['./', 'style.css', 'app.js', 'kolam.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png',
+  'fonts/google-sans-tamil.woff2', 'fonts/lora-latin.woff2'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
 });
